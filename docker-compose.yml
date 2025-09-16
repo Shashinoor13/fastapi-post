@@ -1,0 +1,61 @@
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://user:password@postgres/mydatabase
+      - SECRET_KEY=your_secret_key
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+      - REFRESH_TOKEN_EXPIRE_MINUTES=10080
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+
+  postgres:
+    image: postgres:13
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mydatabase
+
+  redis:
+    image: redis:6.2
+
+  celery:
+    build: .
+    command: celery -A app.tasks.worker worker -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+
+  celery-beat:
+    build: .
+    command: celery -A app.tasks.worker beat -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+
+  grpc:
+    build: .
+    command: python app/grpc/services.py
+    ports:
+      - "50051:50051"
+    volumes:
+      - .:/app
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

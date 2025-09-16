@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg2-binary
+redis
+grpcio
+grpcio-tools
+celery
+pydantic
+python-jose[cryptography]
+passlib[bcrypt]
+pydantic-settings
+httpx
+python-multipart
