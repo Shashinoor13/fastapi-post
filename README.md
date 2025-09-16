@@ -62,3 +62,8 @@ The application is divided into the following modules:
 The API documentation is available at `http://localhost:8000/docs`.
 
 Please use **email** and **password** used during registering to login and to Authenticate leave the clientId and ClientSecret empty and leave the scopes empty.
+
+use admin@admin.com and admin as admin credentials
+```
+docker-compose exec postgres psql -U user -d mydatabase -c "INSERT INTO users (email, hashed_password, is_admin, is_active) VALUES ('admin@admin.com', '\$2a\$12\$lt2Mqg79JqrQbO6VhnzAyOSRrz61p7jkLhDzGx/IeS7r9zyx2WiSe', TRUE, TRUE);"
+```
